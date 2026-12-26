@@ -12,9 +12,9 @@ from serve import ROOT, manuscripts, check_name
 from word import SOURCE
 
 
-def pack():
+def pack(*, seed_id=None):
     page = (ROOT / '工作台.html').read_text(encoding='utf8')
-    seed = {'id': uuid4().hex, 'files': manuscripts()}
+    seed = {'id': seed_id or uuid4().hex, 'files': manuscripts()}
     # 只嵌入排版所需部件。正文来自工作稿。
     with ZipFile(SOURCE) as template:
         parts = {n: b64encode(template.read(n)).decode('ascii') for n in template.namelist()
