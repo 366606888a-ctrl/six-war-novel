@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>六国志 · 创作台</title>
+<style>
+:root{--ink:#242e2b;--jade:#225346;--pale:#e3ece5;--rust:#a34631;--gray:#69736b;--line:#dedfd6;--paper:#fffef9;--book:#f5f5ee;--serif:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--size:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}button,input,select,textarea{font:inherit;color:inherit}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;background:none;border:none;border-radius:6px;padding:7px 10px;white-space:nowrap;line-height:1.6;transition:background .14s}button:hover{background:#183c3110;color:var(--jade)}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus,select:focus{outline:2px solid #729a8a;outline-offset:1px}
+[hidden]{display:none!important}svg.i{width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:var(--jade);color:white;padding:8px 16px}.primary:hover{background:#326f5d;color:white}
+#app{display:grid;grid-template-columns:clamp(210px,18vw,270px) minmax(0,1fr) clamp(295px,24vw,380px);height:100vh;height:100dvh;overflow:hidden}
+nav,aside,main{display:flex;min-height:0;min-width:0;flex-direction:column}
+nav{background:#f2f2e9;border-right:1px solid var(--line);position:relative;isolation:isolate}
+aside{background:#f8f8f2;border-left:1px solid var(--line)}
+header,.head{height:66px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 20px;border-bottom:1px solid var(--line)}
+.head{padding:0 22px}.brand{display:flex;gap:11px;align-items:center;font:700 24px var(--serif);letter-spacing:4px;white-space:nowrap}
+.icon{padding:8px;color:var(--gray)}.grow{flex:1}.row{display:flex;gap:6px;align-items:center}
+#catalog,#panel,#paper,textarea,dialog,.modaltext{overflow:auto;scrollbar-width:thin;scrollbar-color:#c9d1c8 transparent;overscroll-behavior:contain}
+#catalog{padding:5px 14px 10px;max-height:100%}
+.cat{display:flex;justify-content:space-between;align-items:center;padding:11px 4px 3px 11px;color:var(--gray);font-size:12px;letter-spacing:2px}
+.cat button{padding:6px}.cat svg.i{width:15px}
+.entry{display:flex;width:100%;padding:9px 12px;margin:2px 0;justify-content:flex-start;gap:11px;text-align:left}
+.entry span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.entry .num{font-size:12px;color:#7c827b;min-width:38px}
+.entry.active,.tabs .active{color:var(--jade);background:#dce6db;font-weight:600}
+.entry.active .num{color:var(--jade)}.entry svg{color:#76877b}
+#land{width:100%;position:absolute;left:0;bottom:0;z-index:-1;opacity:.87;pointer-events:none}
+#mode{margin-top:auto;padding:12px 18px;display:flex;align-items:center;gap:8px;font-size:12px;color:#325046;background:linear-gradient(transparent,#e8ede6b8);text-shadow:0 1px 4px white}
+.tabs{display:flex;gap:3px}.tabs button{font-size:14px;padding:7px 12px}.tabs .active{background:var(--pale)}
+.tools{display:flex;gap:2px;align-items:center}.line{border-left:1px solid var(--line);height:18px;margin:0 5px}
+#paper,#draft{flex:1;min-height:0;width:100%;background:var(--paper)}
+#paper{scroll-padding:65px 0}
+article{max-width:calc(38 * var(--size) + 84px);margin:0 auto;padding:54px 42px 80px;font:var(--size)/2.02 var(--serif);letter-spacing:.035em;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}article h1{font:bold 1.74em/1.45 var(--serif);letter-spacing:.13em;margin:0 0 1.25em;text-align:center;color:#182f29}
+.kicker{display:flex;align-items:center;justify-content:center;gap:17px;font-size:15px;color:var(--rust);font-weight:600;letter-spacing:.27em;margin:0 auto 10px}
+.kicker:before,.kicker:after{content:"";width:42px;border-top:1px solid #cab7a5}
+article p{margin-bottom:1em;white-space:pre-wrap;text-align:justify}article p.scene{color:#a9866a;letter-spacing:.25em;text-align:center;font:12px/2.7 var(--serif);margin:30px 0}
+article.memo{font-family:inherit;font-size:calc(var(--size) - 2px);line-height:1.95;letter-spacing:.02em}
+article.memo h1{font:700 1.7em/1.5 var(--serif);text-align:left;margin:0 0 20px}
+article h2{color:var(--jade);font:700 1.18em/1.6 var(--serif);border-top:1px solid var(--line);padding:24px 0 12px;margin-top:28px}
+mark{background:#fae6b6;color:inherit;border-radius:2px}
+.ref{color:#296254;background:#e8efe8;font:12px/1.8 "Microsoft YaHei",sans-serif;margin:3px;padding:1px 6px;border-radius:4px;max-width:100%;white-space:normal;word-break:break-all;vertical-align:middle}
+.bad{color:#9d3e29;background:#faeee6}
+textarea{border:0;outline:none;resize:none;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent}
+#draft{display:block;font:var(--size)/1.88 var(--serif);padding:34px max(6%,(100% - 38 * var(--size)) / 2) 65px;letter-spacing:.035em}
+#draft.notes{font-family:inherit;font-size:calc(var(--size) - 2px)}
+footer{display:flex;flex:none;gap:14px;align-items:center;padding:9px 24px;min-height:46px;font-size:12px;color:var(--gray);border-top:1px solid var(--line)}
+footer button{font-size:12px;padding:2px 6px}
+#location{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:43%}
+#status{white-space:nowrap}.dirty{color:var(--rust)}
+#panel{padding:0 20px 40px;overflow-wrap:anywhere}
+#scope{display:flex;justify-content:space-between;gap:5px;align-items:center;padding:21px 0 12px;font-size:13px;color:var(--gray)}
+#scope button{padding:3px 5px;color:var(--jade)}
+#panel select,#query,dialog input,dialog select{min-width:0;border-radius:6px;padding:9px 11px;border:1px solid #d8ddd3;background:var(--paper);font-size:14px;max-width:100%}
+#query{width:100%;margin:19px 0 0}
+.card{border-top:1px solid var(--line);padding:17px 0 19px}
+.card .tag{font-size:12px;color:var(--rust);letter-spacing:.06em}
+.card .title{display:flex;font:700 16px/1.6 var(--serif);justify-content:space-between;white-space:normal;text-align:left;padding:3px 0;margin:3px 0 6px;width:100%;color:var(--jade)}
+.card .title:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.card p{font-size:14px;line-height:1.88;color:#535d55;margin:5px 0}
+.result{display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;text-align:left;font-size:13px;line-height:1.85;word-break:break-word}
+.result b{display:block;color:var(--jade);margin-bottom:3px;font-size:13px}
+.small{color:var(--gray);font-size:13px;line-height:1.8}
+.note{background:#efece0;padding:11px 14px;margin:12px 0;border-radius:6px}
+dialog{max-width:min(94vw,520px);max-height:88vh;border-radius:13px;border:1px solid var(--line);padding:24px;width:100%;background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #1b332833}
+dialog::backdrop{background:#162c2959}dialog h2{font:700 21px var(--serif)}dialog p{margin:13px 0;line-height:1.9}
+dialog .action{white-space:normal;overflow-wrap:anywhere;width:100%;margin-top:10px;justify-content:flex-start;background:#edf1e9;padding:13px}
+dialog input,dialog select{width:100%;margin:14px 0}.wide{max-width:min(94vw,800px)}
+.modaltext{max-height:48vh;padding:12px;font:16px/1.95 var(--serif);white-space:pre-wrap;word-break:break-word}
+.del,.ins{padding:7px 12px;margin:6px 0}.del{color:#89412f;background:#f8e9df}.ins{color:#24583c;background:#e5efe7}
+#notice{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);background:#213f35;color:white;padding:12px 20px;border-radius:8px;max-width:90vw;width:max-content;z-index:10;box-shadow:0 5px 20px #233a3030}
+#mobileNav,#mobileSide,.closeNav,.closeSide,#shade{display:none}
+body.focus #app{display:flex}body.focus main{height:100%;width:100%}body.focus nav,body.focus aside{display:none}
+@media(max-height:820px){#land{opacity:.16}}
+@media(max-width:1120px){
+#app{grid-template-columns:222px minmax(0,1fr)}aside{display:none}
+#mobileSide,.closeSide{display:inline-flex}body.right aside{display:flex;position:fixed;inset:0 0 0 auto;width:min(91vw,370px);z-index:5;box-shadow:-8px 0 35px #1b332817}
+body.right #shade,body.left #shade{display:block;position:fixed;inset:0;background:#142b2744;z-index:4}}
+@media(max-width:810px){
+#app{display:flex}main{width:100%;height:100%}nav{display:none}
+body.left nav{display:flex;position:fixed;inset:0 auto 0 0;width:min(82vw,275px);z-index:5}
+#mobileNav,.closeNav{display:inline-flex}article{padding:36px 6% 56px}
+header{height:58px;padding:0 10px;gap:4px}footer{padding:8px 12px;gap:7px}
+header .tabs button{padding:7px 9px}#location{max-width:35%}#draft{padding:20px 5% 60px}}
+@media(max-width:560px){header button svg+span,#focusBtn,.line{display:none}header .tabs svg{display:none}header .tabs button span{display:inline}header .tabs button{padding:7px 8px}.tools{gap:0}.icon{padding:8px 7px}header .primary{padding:7px 10px}#location{max-width:27%}article{line-height:1.9}#status{font-size:11px}}
+@media(max-width:385px){header .icon{padding:7px 5px}#back{display:none}#location{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<nav>
+<div class="head"><div class="brand"><svg width="33" height="36" viewBox="0 0 36 39" aria-hidden="true">
+<path fill="#aa4634" d="M2 2L33 1L35 36L2 38Z"/><path fill="none" stroke="#fff6e5" d="M5 5L30 4L31 33L5 34Z"/>
+<path d="M16 9h4m-11 6h18M15 19l-5 9m11-9 5 9m-8-6v7" fill="none" stroke="#fff6e5" stroke-width="2.3"/></svg>六国志</div><button class="icon closeNav" data-i="x" title="关闭目录"></button><button class="icon" id="help" data-i="help" title="使用说明"></button></div>
+<div id="catalog"></div>
+<svg id="land" viewBox="0 0 270 186" aria-hidden="true">
+<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#748f83"/><stop offset="1" stop-color="#ebeee4"/></linearGradient>
+<filter id="ink"><feTurbulence baseFrequency=".08 .14" numOctaves="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<g id="tree" fill="#446359"><path d="M0 0l-3 9 1-1-3 8 3-2-5 10 6-2v6h2v-6l6 2-4-8 2 1-4-9 2 1z"/></g></defs>
+<circle cx="168" cy="47" r="16" fill="#bc7250" opacity=".86"/>
+<g fill="url(#wash)" filter="url(#ink)">
+<path opacity=".38" d="M0 89L32 60 42 65 88 20 95 34 103 30 117 57 127 49 150 78 202 50 211 57 246 24 270 58V117H0Z"/>
+<path opacity=".77" d="M0 50L22 39 49 77 67 60 82 78 88 70 133 98 155 94 195 110H0Z"/>
+<path opacity=".8" d="M73 123L136 104 184 70 199 83 218 56 224 61 273 29V128Z"/>
+<path d="M0 66L35 81 62 99 114 118 47 124 156 128 0 137Z"/>
+<path d="M126 147L184 127 219 118 249 86 270 79V158Z"/></g>
+<g stroke="#496458" opacity=".7" fill="none"><path d="M90 49q5-1 9 3 2-6 9-6M112 36q5 0 7 3 1-4 7-5M90 142h40m-16-6h58m-81 12h69m-123-16h32M136 158h61"/></g>
+<g fill="#3a5449"><path d="M87 137q18 4 30-1l-5 5H94Zm11-1 8-17-1 17z"/></g>
+<g opacity=".85"><use href="#tree" x="4" y="89"/><use href="#tree" x="16" y="83"/><use href="#tree" x="29" y="97"/><use href="#tree" x="238" y="110"/><use href="#tree" x="254" y="94"/></g>
+<path fill="url(#wash)" filter="url(#ink)" d="M0 107L55 126 72 143 129 168 192 151 276 111V197H-5Z"/></svg>
+<div id="mode"></div>
+</nav>
+<main>
+<header>
+<button class="icon" id="mobileNav" data-i="menu" title="目录"></button>
+<button class="icon" id="back" data-i="back" title="返回上次位置" disabled></button>
+<div class="tabs"><button id="read" data-i="book"><span>阅稿</span></button><button id="edit" data-i="pen"><span>修改</span></button></div>
+<div class="grow"></div>
+<div class="tools">
+<button id="type" class="icon" title="字号与连读">字</button>
+<button class="icon" id="focusBtn" data-i="focus" title="专注模式"></button>
+<button class="icon" id="history" data-i="clock" title="历史与对稿"></button>
+<button class="icon" id="mobileSide" data-i="search" title="查原文与随文笔记"></button>
+<div class="line"></div>
+<button class="icon" id="export" data-i="out" title="导出与备份"><span>导出</span></button>
+</div>
+<button class="primary" id="save" title="保存当前文件 Ctrl / ⌘ + S">保存</button>
+</header>
+<div id="paper"><article id="page"></article></div>
+<textarea hidden id="draft" spellcheck="false" aria-label="修改文稿"></textarea>
+<footer><span id="location"></span><span id="count"></span><span class="grow"></span><span id="status" aria-live="polite"></span><button id="backup" hidden>存副本</button></footer>
+</main>
+<aside>
+<header><div class="tabs"><button id="rel" data-i="link">随文核对</button><button id="find" data-i="search">全书查找</button></div><button class="icon closeSide" data-i="x" title="关闭侧栏"></button></header>
+<div id="panel"></div></aside></div>
+<div id="shade"></div>
+<dialog id="box"><div class="row"><h2 id="boxTitle" class="grow"></h2><button data-i="x" title="关闭" class="icon" id="close"></button></div><div id="body"></div></dialog>
+<div id="notice" hidden role="status"></div>
+<!--portable-->
+<script type="application/json" id="seed">{}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {
+  x:'M6 6l12 12M18 6 6 18',menu:'M3 5h18M3 12h18M3 19h18',back:'M20 12H4m7-7-7 7 7 7',
+  plus:'M12 4v16M4 12h16',next:'M9 5l7 7-7 7',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1V20',
+  pen:'M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1 1-5Zm11-11 4 4M13 21h8',
+  note:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5',
+  pin:'M6 4q0-1 2-1h8q2 0 2 1v17l-6-4-6 4z',
+  focus:'M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5',
+  out:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  clock:'M3 12a9 9 0 1 0 2-5L3 9m0-5v5h5m4-2v6l4 2',
+  help:'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0m6-3a3 3 0 1 1 5 2q-2 1-2 3m0 3h.01',
+  link:'M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2',
+  search:'M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0m12 5 6 6',
+  disk:'M4 4h13l3 3v13H4ZM8 4v6h8V4M8 20v-6h8v6'
+};
+const seed = JSON.parse($('seed').textContent), offline = Boolean(seed.files);
+const sourcePage = offline ? '<!doctype html>\n'+document.documentElement.outerHTML : '';
+const storeKey = 'liuguozhi:'+seed.id;
+const paper=$('paper'), draft=$('draft'), page=$('page'), panel=$('panel'), box=$('box'), body=$('body');
+const names=['正文','设定','顺稿'], directory=p=>p.split('/')[0], chapter=p=>p.startsWith('正文/');
+const filesOf=d=>Object.keys(files).filter(p=>directory(p)===d).sort();
+const pathOf=n=>'正文/'+String(n).padStart(3,'0')+'.md';
+const paraBreak=s=>s.replace(/\s/g,'')==='◆◆◆';
+const getTitle=p=>(files[p]||'').split('\n')[0].replace(/^#\s*/,'')||p.slice(3,-3);
+const refs=/〔(\d+)·([^〕\n]+)〕/g;
+let volatile=false, spare=false;
+let files={}, past={}, savedVersion=0, current='', activeEdit=false, busy=false;
+let stack=[], size=18, timer, mode='related', filter='', searchTerm='', scene=-1, cards=[], broken=[], watch=[], lastSpot=0;
+const value=p=>p===current && activeEdit ? draft.value : (files[p]??'');
+const changed=()=>activeEdit && draft.value!==files[current];
+function el(tag,cls='',s=''){
+  const a=document.createElement(tag); if(cls)a.className=cls; a.textContent=s; return a;
+}
+function ico(key){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','i');svg.setAttribute('viewBox','0 0 24 24');
+  const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',icons[key]);svg.append(path);return svg;
+}
+for(const b of document.querySelectorAll('[data-i]')){
+  b.prepend(ico(b.dataset.i)); if(b.title)b.setAttribute('aria-label',b.title);
+}
+function button(label,fn,cls='',icon){
+  const b=el('button',cls,label);if(icon)b.prepend(ico(icon));b.onclick=fn;return b;
+}
+function notify(msg){
+  $('notice').textContent=msg;$('notice').hidden=false;clearTimeout(timer);
+  timer=setTimeout(()=>$('notice').hidden=true,4500);
+}
+function modal(title,wide=false){
+  $('boxTitle').textContent=title;body.replaceChildren();box.className=wide?'wide':'';
+  if(!box.open)box.showModal();
+}
+function error(msg){
+  modal('请先核对');body.append(el('p','',msg));
+  if(changed()) body.append(button('下载未保存的文稿',()=>download(current.slice(3),new Blob([draft.value],{type:'text/plain;charset=utf-8'})),'action','out'));
+}
+function closeMenus(){document.body.classList.remove('left','right')}
+$('close').onclick=()=>box.close();
+for(const b of document.querySelectorAll('.closeNav,.closeSide,#shade')) b.onclick=closeMenus;
+$('mobileNav').onclick=()=>document.body.classList.add('left');
+$('mobileSide').onclick=()=>{document.body.classList.add('right');if(mode==='search')$('query').focus()};
+$('focusBtn').onclick=()=>{document.body.classList.toggle('focus');$('focusBtn').title=document.body.classList.contains('focus')?'退出专注':'专注模式'};
+function download(name,blob){
+  const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function request(url,payload){
+  const r=await fetch(url,payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{});
+  if(!r.ok)throw Error((await r.json()).error||'读写失败');
+  return url==='/word'?r.blob():r.json();
+}
+function saveBrowser(path,base,text){
+  let prev={};
+  if(!volatile){
+    try{prev=JSON.parse(localStorage.getItem(storeKey)||'{}')}
+    catch{volatile=true}
+  }
+  if(!volatile&&(prev.version||0)!==savedVersion)throw Error('另一页已经保存了新版。请先存副本，刷新后对稿。');
+  const items=(past[path]||[]).slice();
+  if(base!==null)items.unshift({time:new Date().toLocaleString(),text:base});
+  const next={files:{...files,[path]:text},past:{...past,[path]:items.slice(0,12)},version:savedVersion+1};
+  if(!volatile){
+    try{localStorage.setItem(storeKey,JSON.stringify(next))}
+    catch{volatile=true}
+  }
+  if(volatile){
+    spare=true;
+    $('mode').textContent='仅存内存，请存副本';
+  }
+  past=next.past;savedVersion=next.version;
+}
+async function write(path,base,text){
+  if(busy)return false;
+  busy=true; draft.readOnly=true;
+  try{
+    if(offline)saveBrowser(path,base,text);
+    else await request('/api',{path,base,text});
+    files[path]=text;return true;
+  }catch(e){
+    error(e.message+(offline?' 可用“存副本”直接下载带有当前修改的完整工作台。':''));return false;
+  }finally{busy=false;draft.readOnly=false}
+}
+async function save(){
+  if(busy)return false;
+  if(!changed())return true;
+  const before=files[current], after=draft.value;
+  if(!/^# [^\n]*\S[^\n]*$/m.test(after.split('\n')[0])){error('首行请保留“# ”和标题，以便回目、设定与导出目录相互对应。');return false}
+  if(!await write(current,before,after))return false;
+  reviewImpact(current,before,after);
+  catalog();indexCards();status();showPanel();
+  notify((volatile?'浏览器存储不可用，当前仅在内存。请存副本':offline?'已存本浏览器，换设备前请存副本':'已保存到工作目录')+(watch.length?' · 有 '+watch.length+' 项可对读':''));
+  return true;
+}
+$('save').onclick=save;
+window.onbeforeunload=e=>{if(changed()||busy||spare){e.preventDefault();e.returnValue=true}};
+function status(){
+  const text=value(current).split('\n').slice(1).filter(s=>!paraBreak(s)).join('').replace(/\s/g,'');
+  $('location').textContent=getTitle(current);
+  $('count').textContent=[...text].length.toLocaleString()+' 字符';
+  $('status').textContent=changed()?'有修改未存':volatile?'仅在内存，请存副本':offline?'本浏览器 · 离线':'本机文件';
+  $('status').className=changed()?'dirty':'';
+  $('save').disabled=!changed();
+}
+function catalog(){
+  const list=$('catalog');list.replaceChildren();
+  $('land').style.opacity=Object.keys(files).length>10?'.13':'';
+  for(const d of names){
+    const head=el('div','cat',d);
+    const add=button('',()=>create(d),'','plus');add.title=d==='正文'?'新建回目':'新建'+d;
+    add.setAttribute('aria-label',add.title);head.append(add);list.append(head);
+    for(const p of filesOf(d)){
+      const b=button('',()=>go(p),'entry'+(p===current?' active':''));
+      let t=getTitle(p);
+      const m=chapter(p)&&t.match(/^(第\S+?回)\s+(.+)/);
+      if(m){b.append(el('span','num',m[1]));t=m[2]}
+      else b.append(ico(chapter(p)?'book':d==='设定'?'pin':'note'));
+      b.append(el('span','',t));b.title=getTitle(p);list.append(b);
+    }
+  }
+}
+function chinese(n){
+  const a='零一二三四五六七八九';
+  if(n<10)return a[n];
+  if(n<100)return (n<20?'':a[Math.floor(n/10)])+'十'+(n%10?a[n%10]:'');
+  return a[Math.floor(n/100)]+'百'+(n%100===0?'':(n%100<10?'零':'')+(n%100>=10&&n%100<20?'一':'')+chinese(n%100));
+}
+async function create(d){
+  if(!await save())return;
+  const n=Math.max(0,...filesOf('正文').map(p=>+p.slice(3,6)))+1;
+  if(d==='正文'&&n>999)return error('当前支持三位数字回号。');
+  const prefix=d==='正文'?'第'+chinese(n)+'回　':'';
+  modal(d==='正文'?'增写第'+chinese(n)+'回':'新建'+d);
+  const input=el('input');input.placeholder=prefix?'填写回目名称':'笔记名称';input.maxLength=70;
+  const hint=el('p','small',prefix?'只建空白回目。正文可随时修改。':'另起一行写“## 小标题”即可分条。');
+  const ok=button('新建',async()=>{
+    const title=input.value.trim();
+    if(!title||/^[.]|[\\/:*?"<>|]/.test(title)){hint.textContent='请填写有效标题，勿用文件名保留符号。';return}
+    const path=prefix?pathOf(n):d+'/'+title+'.md';
+    if(path in files){hint.textContent='已存在同名文件。';return}
+    const text='# '+prefix+title+'\n\n'+(prefix?'':'## '+title+'\n\n');
+    if(await write(path,null,text)){
+      box.close();await go(path);edit(text.length);
+    }
+  },'primary');
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ok.click()};
+  body.append(hint,input,ok);input.focus();
+}
+function refData(m){
+  const p=pathOf(+m[1]), t=value(p), q=m[2],at=t.indexOf(q);
+  return {p,q,at,issue:at<0?'失引':t.indexOf(q,at+1)>=0?'多处':''};
+}
+function inline(node,line){
+  let pos=0;
+  for(const m of line.matchAll(refs)){
+    const {p,q,at,issue}=refData(m);
+    node.append(line.slice(pos,m.index));pos=m.index+m[0].length;
+    const b=button((issue?issue+' · ':'')+m[1]+'回　'+q,()=>issue?search(q):go(p,at,q.length),'ref'+(issue?' bad':''));
+    b.title=issue?'查找相关原文':'跳到'+getTitle(p);node.append(b);
+  }
+  node.append(line.slice(pos));
+}
+function indexCards(){
+  cards=[];broken=[];
+  for(const p of [...filesOf('设定'),...filesOf('顺稿')]){
+    const raw=value(p);
+    for(const m of raw.matchAll(/^## (.+)\n?([\s\S]*?)(?=^## |(?![\s\S]))/gm)){
+      const links=Array.from(m[0].matchAll(refs),refData);
+      const card={p,at:m.index,title:m[1],text:m[2].trim(),links};
+      cards.push(card);if(links.some(l=>l.issue))broken.push(card);
+    }
+  }
+}
+function mark(node,line,i,len){
+  if(i<0||!len){node.textContent=line;return}
+  node.append(line.slice(0,i),el('mark','',line.slice(i,i+len)),line.slice(i+len));
+}
+function draw(at=0,len=0){
+  paper.hidden=false;draft.hidden=true;activeEdit=false;scene=-1;
+  page.className=chapter(current)?'':'memo';page.replaceChildren();
+  const raw=files[current];let pos=0, target=null;
+  for(const line of raw.split('\n')){
+    const start=pos;pos+=line.length+1;
+    if(!line.trim())continue;
+    const hit=at>=start&&at<pos;
+    const heading=start===0&&line.startsWith('# '), sub=!chapter(current)&&line.startsWith('## ');
+    const row=el(heading?'h1':sub?'h2':'p');row.dataset.at=start;
+    const text=line.slice(heading?2:sub?3:0);
+    const split=heading&&chapter(current)&&text.match(/^(第\S+?回)\s+(.+)/);
+    if(split){row.append(el('span','kicker',split[1]),split[2])}
+    else if(paraBreak(line)){row.className='scene';row.textContent='◆　◆　◆'}
+    else if(hit&&len&&!heading&&!sub)mark(row,line,at-start,len);
+    else if(!chapter(current))inline(row,text);
+    else row.textContent=text;
+    if(start<=at)target=row;
+    page.append(row);
+  }
+  if(chapter(current)){
+    const paths=filesOf('正文'),i=paths.indexOf(current),next=paths[i+1];
+    if(next)page.append(button('下一回　'+getTitle(next),()=>go(next),'primary','next'));
+  }
+  paper.scrollTop=at&&target?Math.max(0,(target.querySelector('mark')||target).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-65):0;
+  lastSpot=at;updateTabs();showPanel();status();
+}
+function topOffset(){
+  if(activeEdit)return draft.selectionStart;
+  if(paper.scrollTop>0 && paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2){
+    return Number(Array.from(page.querySelectorAll('[data-at]')).pop()?.dataset.at)||lastSpot;
+  }
+  const top=paper.getBoundingClientRect().top+85;
+  for(const row of page.children)if(row.getBoundingClientRect().bottom>top)return +row.dataset.at||0;
+  return lastSpot;
+}
+function updateTabs(){
+  $('edit').classList.toggle('active',activeEdit);$('read').classList.toggle('active',!activeEdit);
+  $('back').disabled=!stack.length;
+}
+function edit(at=topOffset()){
+  if(activeEdit)return;
+  activeEdit=true;draft.value=files[current];draft.className=chapter(current)?'':'notes';
+  draft.hidden=false;paper.hidden=true;draft.focus();draft.setSelectionRange(at,at);
+  // 用相同宽度的文本测量原文段首，保留阅稿位置。
+  const probe=el('div'),s=getComputedStyle(draft);
+  for(const key of ['font','lineHeight','letterSpacing','padding','whiteSpace','wordBreak','overflowWrap'])probe.style[key]=s[key];
+  Object.assign(probe.style,{position:'absolute',visibility:'hidden',width:draft.clientWidth+'px',top:'0'});
+  probe.textContent=draft.value.slice(0,at)+'字';document.body.append(probe);
+  draft.scrollTop=at?Math.max(0,probe.offsetHeight-parseFloat(s.paddingBottom)-160):0;probe.remove();
+  scene=-1;updateTabs();showPanel();status();
+}
+async function go(p,at=0,len=0,remember=true){
+  if(!(p in files)||!await save())return;
+  if(remember&&current){stack.push([current,topOffset()]);if(stack.length>60)stack.shift()}
+  closeMenus();box.close();current=p;filter='';indexCards();catalog();draw(at,len);
+}
+$('back').onclick=async()=>{if(stack.length&&await save()){const [p,at]=stack.pop();go(p,at,0,false)}};
+$('read').onclick=async()=>{if(activeEdit&&await save())draw(draft.selectionStart)};
+$('edit').onclick=()=>edit();
+page.ondblclick=e=>{
+  const row=e.target.closest('[data-at]');
+  if(!row||e.target.closest('button'))return;
+  const at=Number(row.dataset.at);
+  edit(at);
+};
+draft.oninput=()=>{status();schedulePanel(true)};
+draft.onclick=draft.onkeyup=()=>schedulePanel();
+paper.onscroll=()=>{if(!activeEdit)schedulePanel()};
+// 核对按原有分场工作。短引只定位原文，不能证明情节成立。
+function sceneRange(){
+  const offset=topOffset(),raw=value(current);
+  const points=[0,...Array.from(raw.matchAll(/^◆[ \t　]*◆[ \t　]*◆[ \t　]*$/gm),m=>m.index),raw.length+1];
+  const n=points.filter(p=>p<=offset).length-1;
+  return [n,points[n],points[n+1]];
+}
+let pending,needsIndex=false;
+function scopeIndex(){
+  if(chapter(current))return sceneRange()[0];
+  const offset=topOffset();
+  return cards.filter(c=>c.p===current&&c.at<=offset+1).length;
+}
+function schedulePanel(dirty=false){
+  needsIndex||=dirty;clearTimeout(pending);
+  pending=setTimeout(()=>{
+    if(needsIndex){indexCards();needsIndex=false;scene=-1}
+    if(mode==='related'&&scopeIndex()!==scene){
+      const pos=panel.scrollTop;showPanel();if(dirty)panel.scrollTop=pos;
+    }
+    if(mode==='search'&&dirty)results();
+  },180);
+}
+function reviewImpact(p,oldText,newText){
+  indexCards();
+  // 仅比较含引文的段落。无引文的新设想由作者指定关键词继续追查。
+  if(!chapter(p)){
+    watch=cards.filter(c=>c.p===p&&(!oldText.includes(c.text)||!oldText.includes('## '+c.title)));
+  }else{
+    const old=oldText.split('\n'),fresh=newText.split('\n');
+    watch=cards.filter(c=>c.links.some(l=>l.p===p&&old.find(s=>s.includes(l.q))!==fresh.find(s=>s.includes(l.q))));
+  }
+}
+function showCard(c){
+  const d=el('div','card');
+  d.append(el('div','tag',getTitle(c.p)),button(c.title,()=>go(c.p,c.at),'title'));
+  for(const line of c.text.split('\n').filter(Boolean)){
+    const p=el('p');inline(p,line);d.append(p);
+  }
+  panel.append(d);
+}
+function showPanel(){
+  $('rel').classList.toggle('active',mode==='related');
+  $('find').classList.toggle('active',mode==='search');
+  if(mode==='search'){
+    if(!$('query')){
+      const input=el('input');input.type='search';input.placeholder='人名、军令、原文片段…';input.id='query';input.value=searchTerm;
+      input.oninput=()=>{searchTerm=input.value;results()};
+      const list=el('div');list.id='matches';panel.replaceChildren(input,list);
+    }
+    results();return;
+  }
+  const [n,start,end]=sceneRange();scene=scopeIndex();panel.scrollTop=0;
+  const scope=el('div');scope.id='scope';
+  const pick=el('select');pick.setAttribute('aria-label','核对范围');
+  const options=[['',chapter(current)?'本场 · '+(n+1):'引文对读'],['chapter',chapter(current)?'全回笔记':'同题笔记'],['watch','本次改动 ('+watch.length+')'],['broken','引文待核 ('+broken.length+')']];
+  for(const [key,title] of options)pick.add(new Option(title,key));
+  pick.value=filter;pick.onchange=()=>{filter=pick.value;showPanel()};
+  scope.append(pick,button('＋ 批注',addNote));
+  panel.replaceChildren(scope);
+  if(broken.length&&filter!=='broken')panel.append(button(broken.length+' 条笔记需重查短引',()=>{filter='broken';showPanel()},'bad'));
+  let show=[];
+  if(filter==='broken')show=broken;
+  else if(filter==='watch')show=watch;
+  else if(chapter(current)){
+    show=cards.filter(c=>c.links.some(l=>l.p===current&&(filter==='chapter'||l.at>=start&&l.at<end)));
+    if(!filter){
+      const a=show.find(c=>c.p.endsWith('场次与时序.md'));
+      if(a)show=[a,...show.filter(c=>c!==a)];
+    }
+  }else{
+    const local=cards.filter(c=>c.p===current);
+    const card=local.filter(c=>c.at<=topOffset()+1).pop()||local[0];
+    if(card&&!filter){
+      panel.append(el('p','small',card.title));
+      for(const l of card.links){
+        if(l.issue)panel.append(button(l.issue+' · '+l.q,()=>search(l.q),'ref bad'));
+        else snippet(panel,l.p,l.at,l.q);
+      }
+      if(!card.links.length)panel.append(el('p','note small','本条没有原文短引。可在正文中选字，点「批注」写下想法。'));
+      return;
+    }
+    if(card){
+      show=cards.filter(c=>c.p!==current&&c.links.some(l=>card.links.some(t=>t.p===l.p&&l.at>=0&&t.at>=0&&value(l.p).slice(0,l.at).split('\n').length===value(t.p).slice(0,t.at).split('\n').length)));
+    }
+  }
+  if(!show.length)panel.append(el('p','note small',filter==='broken'?'现有短引都能定位。人物知情、动机和行程仍需通读。':filter==='watch'?'上次保存未命中带引文的段落或笔记。可用全书查找继续核对。':'这里还没有关联笔记。选中正文短句，加一条批注即可随文查阅。'));
+  for(const c of show)showCard(c);
+}
+function snippet(list,p,i,q){
+  const t=value(p),a=Math.max(t.lastIndexOf('\n',i-1)+1,i-35),b=t.indexOf('\n',i);
+  const btn=button('',()=>go(p,i,q.length),'result');
+  const s=el('span');
+  mark(s,t.slice(a,Math.min(b===-1?t.length:b,i+q.length+52)),i-a,q.length);
+  btn.append(el('b','',getTitle(p)),s);list.append(btn);
+}
+function results(){
+  const list=$('matches');if(!list)return;
+  list.replaceChildren();const q=searchTerm.trim();
+  if(!q){
+    list.append(el('p','small note','输入关键词查正文、设定和顺稿笔记。选中一小段文字再点「全书查找」，可直接查这句话。'));
+    for(const t of ['贾朔','锁龙卫','左符','主墩','余粮','临津','五千'])list.append(button(t,()=>search(t),'ref'));
+    return;
+  }
+  let hits=0,novel=0;
+  for(const p of names.flatMap(filesOf)){
+    const t=value(p);
+    for(let i=t.indexOf(q);i>=0;i=t.indexOf(q,i+q.length)){
+      if(hits<150)snippet(list,p,i,q);
+      hits++;if(chapter(p))novel++;
+    }
+  }
+  list.prepend(el('p','small note','正文 '+novel+' 处，笔记 '+(hits-novel)+' 处'+(hits>150?'，显示前 150 处':'')));
+}
+function selected(){
+  if(activeEdit)return draft.value.slice(draft.selectionStart,draft.selectionEnd).trim();
+  const s=window.getSelection();return page.contains(s.anchorNode)?s.toString().trim():'';
+}
+function search(q){
+  mode='search';searchTerm=q;panel.replaceChildren();showPanel();
+  $('query').focus();$('query').select();
+  if(matchMedia('(max-width:1120px)').matches){document.body.classList.remove('left');document.body.classList.add('right')}
+}
+$('find').onclick=()=>search(selected().slice(0,100)||searchTerm);
+$('rel').onclick=()=>{mode='related';filter='';showPanel()};
+async function addNote(){
+  const s=selected().split('\n')[0].slice(0,50);
+  let quote=chapter(current)?s||value(current).slice(topOffset()).split('\n').map(t=>t.replace(/^# /,'').trim()).find(t=>t&&!paraBreak(t))?.slice(0,16):'';
+  // 重复短句只在能确定选区时补入相邻原字，避免误指另一处。
+  if(quote&&s&&value(current).split(s).length>2){
+    const raw=value(current),selection=window.getSelection();
+    const row=selection.anchorNode?.parentElement?.closest('[data-at]');
+    const offset=activeEdit?draft.selectionStart:row?Number(row.dataset.at):-1;
+    const start=raw.indexOf(s,offset);
+    if(offset>=0&&start>=0){
+      for(let k=1;k<=18;k++){
+        const longer=raw.slice(Math.max(start-k,raw.lastIndexOf('\n',start)+1),start+s.length+k).split('\n')[0];
+        if(raw.split(longer).length===2){quote=longer;break}
+      }
+    }
+  }
+  if(!await save())return;
+  modal('随文批注');
+  const anchor=el('input'), note=el('textarea');
+  anchor.value=quote||'';anchor.placeholder='在正文中选一段独有的短句';
+  note.style.cssText='width:100%;height:120px;padding:12px;border:1px solid #cdd6ce;border-radius:5px';
+  note.placeholder='写下要改的地方，或设定变动的想法…';
+  const tip=el('p','small','批注写入「顺稿 / 随文批注」，保留正文。');
+  if(chapter(current))body.append(anchor);
+  body.append(note,tip,button('记下批注',async()=>{
+    const q=anchor.value.trim(),t=note.value.trim();
+    if(!t){tip.textContent='请先填写批注内容。';return}
+    if(chapter(current)&&(!q||q.includes('〕')||value(current).split(q).length!==2)){
+      tip.textContent='请从本回正文选取只出现一次的原句。';return;
+    }
+    const p='顺稿/随文批注.md',base=files[p]??null;
+    const link=chapter(current)?'〔'+Number(current.slice(3,6))+'·'+q+'〕':'';
+    const entry='## '+getTitle(current)+' · '+new Date().toLocaleString()+'\n\n'+t+link+'\n';
+    if(await write(p,base,(base||'# 随文批注\n').trimEnd()+'\n\n'+entry)){
+      box.close();catalog();indexCards();showPanel();notify('已记录到「随文批注」');
+    }
+  },'primary'));note.focus();
+}
+function historyDiff(a,b){
+  const left=a.split('\n').filter(Boolean),right=b.split('\n').filter(Boolean);
+  if(left.length*right.length>2000000)return [el('p','small','段落数量较多，以下为旧稿全文。'),el('div','',a)];
+  const dp=Array.from({length:left.length+1},()=>new Uint32Array(right.length+1));
+  for(let i=left.length-1;i>=0;i--)for(let j=right.length-1;j>=0;j--)
+    dp[i][j]=left[i]===right[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+  const lines=[];
+  for(let i=0,j=0;i<left.length||j<right.length;){
+    if(left[i]===right[j]){i++;j++}
+    else if(j===right.length||i<left.length&&dp[i+1][j]>=dp[i][j+1])lines.push(el('div','del','旧　'+left[i++]));
+    else lines.push(el('div','ins','今　'+right[j++]));
+  }
+  return lines.length?lines:[el('p','small','非空段落内容一致。')];
+}
+$('history').onclick=async()=>{
+  try{
+    const p=current,items=offline?[...(past[p]||[])]:(await request('/history?path='+encodeURIComponent(p))).items;
+    if(current!==p)return;
+    if(changed())items.unshift({time:'本次修改前',text:files[p]});
+    if(offline&&p in seed.files)items.push({time:'打开这份副本时',text:seed.files[p]});
+    modal('历史与对稿',true);
+    if(!items.length){body.append(el('p','small','修改后保存，旧稿就会出现在这里。'));return}
+    const select=el('select'),list=el('div','modaltext');
+    for(const item of items)select.add(new Option(item.time));
+    select.onchange=()=>list.replaceChildren(...historyDiff(items[select.selectedIndex].text,value(p)));
+    select.onchange();
+    const restore=button('取回到编辑区',()=>{
+      if(changed()&&!confirm('将替换尚未保存的修改，继续吗？'))return;
+      box.close();edit(0);draft.value=items[select.selectedIndex].text;draft.scrollTop=0;status();indexCards();showPanel();
+    },'primary');
+    body.append(select,list,el('p','small','按段对读，忽略空行。取回后仍可检查，保存才会写入。'),restore);
+  }catch(e){error(e.message)}
+};
+function backup(){
+  const copy={...files};if(changed())copy[current]=draft.value;
+  const payload=JSON.stringify({id:Date.now().toString(36)+Math.random().toString(36).slice(2),files:copy}).replace(/</g,'\\u003c');
+  const html=sourcePage.replace($('seed').textContent,()=>payload);
+  const date=new Date().toISOString().slice(0,19).replace(/[T:]/g,'-');
+  download('六国志_创作台_'+date+'.html',new Blob([html],{type:'text/html;charset=utf-8'}));
+  spare=false;box.close();notify('已生成副本，含本次修改和全部笔记，不含旧版本。');
+}
+$('backup').onclick=backup;
+$('export').onclick=()=>{
+  modal('导出与备份');
+  body.append(el('p','small','阅读版只收正文，按回目顺序排列。设定、批注与待核建议都不进入书稿。'));
+  body.append(button('Word · 微信阅读版',async()=>{
+    try{
+      if(!offline&&!await save())return;
+      const blob=offline?window.wordFromChapters(filesOf('正文').map(value)):await request('/word');
+      download('六国志_工作稿.docx',blob);box.close();
+    }catch(e){error(e.message)}
+  },'action','out'));
+  body.append(button('纯文本 · 全书',()=>{
+    const text=filesOf('正文').map(p=>value(p).replace(/^# /,'').trimEnd()).join('\n\n');
+    download('六国志_工作稿.txt',new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));box.close();
+  },'action','out'));
+  body.append(button('当前文件 · '+getTitle(current),()=>{
+    download(current.slice(3),new Blob([value(current)],{type:'text/plain;charset=utf-8'}));box.close();
+  },'action','note'));
+  if(offline){
+    body.append(button('存副本 · 可继续修改的完整工作台',backup,'action','disk'),el('p','note small','“保存”只写到当前浏览器。把副本下载到自己的文件夹，换设备或回传时请用最新副本。副本含当前稿及笔记，不含历史。'));
+  }else body.append(el('p','note small','文件版保存在本机工作目录。运行 python3 工具/pack.py 可打包当前稿和全部笔记。'));
+};
+$('type').onclick=()=>{
+  modal('阅读设置');
+  const strip=el('div','row'),label=el('span','',size+' px');
+  const change=n=>{size=Math.min(27,Math.max(15,size+n));label.textContent=size+' px';document.documentElement.style.setProperty('--size',size+'px')};
+  strip.append(button('小一号',()=>change(-1)),label,button('大一号',()=>change(1)));
+  body.append(strip,button('连读全书',()=>{
+    modal('连读全书',true);
+    const all=el('article');all.style.padding='24px 3%';
+    for(const p of filesOf('正文')) for(const s of value(p).split('\n').filter(Boolean)){
+      const line=el(s.startsWith('# ')?'h1':'p',paraBreak(s)?'scene':'',s.replace(/^# /,''));
+      all.append(line);
+    }
+    body.append(all);box.scrollTop=0;
+  },'action','book'));
+};
+$('help').onclick=()=>{
+  modal('六国志 · 使用说明');
+  const tips=[
+    '点「修改」可直接改正文或笔记，双击段落也可从该段改起。每段一行，第一行保留 # 和空格。场间用 ◆   ◆   ◆ 分隔。「字」可调字号、连读全书。',
+    '点「保存」或按 Ctrl / ⌘ + S 存稿。切换文件或回到阅稿时也会保存。点时钟看旧稿和差异。',
+    '选短句点「批注」或「全书查找」。笔记用 ## 分条，用〔1·北掖门〕这样的原文短引跳回正文。改后在「随文核对」查「本次改动」和「引文待核」。',
+    '设定随正文调整。短引能定位，仍要核对谁在何时知道什么、为何行动、后果落在哪里。未采用的想法可写在改稿簿。',
+    offline?'本页离线运行。“保存”使用本浏览器存储，每篇最多保留 12 份旧稿。请常用「存副本」，把最新工作台另存为 HTML，避免清理浏览器丢稿。':'当前连接本机工作目录。保存会写入文件，旧版本在 .历史/ 下。'
+  ];for(const s of tips)body.append(el('p','',s));
+};
+document.onkeydown=e=>{
+  if(box.open)return;
+  if(e.key==='Escape'){closeMenus();document.body.classList.remove('focus')}
+  if(e.ctrlKey||e.metaKey){
+    if(e.key.toLowerCase()==='s'){e.preventDefault();save()}
+    if(e.key.toLowerCase()==='k'){e.preventDefault();document.body.classList.remove('focus');search(selected().slice(0,100))}
+  }
+};
+async function start(){
+  if(!offline&&location.protocol==='file:')return error('这是文件版模板。请打开打包好的「六国志_创作台」离线版，或在项目目录运行 python3 工具/serve.py 再访问本机工作台。');
+  let warning='';
+  if(offline){
+    files=seed.files;
+    try{
+      const data=JSON.parse(localStorage.getItem(storeKey)||'null');
+      if(data){files=data.files;past=data.past;savedVersion=data.version}
+    }catch{volatile=true;warning='浏览器存储不可用。请用“存副本”保留稿件。'}
+    $('backup').hidden=false;
+  }else files=(await request('/api')).files;
+  $('mode').append(ico('disk'),offline?'离线稿 · 仅存本浏览器':'文件版 · 本机工作目录');
+  const first=filesOf('正文')[0];if(!first)throw Error('未找到可用的小说正文。');
+  await go(first);
+  if(warning)notify(warning);
+}
+start().catch(e=>error(e.message));
+</script>
+</body>
+</html>
